@@ -31,6 +31,8 @@ body {
     border: 1px solid #a7191980;
     border-radius: 15px;
     box-shadow: 0 0 25px rgba(180, 0, 0, 0.52);
+    box-sizing: border-box;
+ 
 }
 
 /* LANGUAGE BUTTON */
@@ -320,18 +322,25 @@ body {
 
 /* DATE SECTION */
 
+
+/* FIX DATE CARDS - FIREFOX / SAFARI / MOBILE */
+
 .dates {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-    margin-bottom: 30px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 .date-card {
-    padding: 20px;
-    background: #141414;
-    border-left: 4px solid #c62828;
-    border-radius: 10px;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+border-radius: 10px;
+  background: #141414;
 }
 
 .date-card h2 {
@@ -345,12 +354,39 @@ text-align: right;
   text-shadow: 0.2px 0.2px white;
 }
 
+/* MOBILE */
+
+@media screen and (max-width: 600px) {
+
+    .dates {
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+    }
+
+    .date-card {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .date-card h2 {
+        white-space: nowrap;
+        font-size: clamp(14px, 4.5vw, 20px);
+        letter-spacing: 0.3px;
+    }
+
+}
+
+
+
+
 .date-card p {
     margin: 0;
     color: #fff;
     font-size: 17px;
     font-weight: bold;
     line-height: 1.6;
+padding: 15px;
 }
 
 /* CONTENT */
@@ -841,17 +877,17 @@ notice-footer{font-size: 12px;}
         <div class="dates">
             <div class="date-card">
                 <h2>May 2027</h2>
-                <p>30 April<br>01 May<br>02 May</p>
+                <p>- 30 April<br>- 01 May<br>- 02 May</p>
             </div>
 
             <div class="date-card">
                 <h2>November 2027</h2>
-                <p>05 November<br>06 November<br>07 November</p>
+                <p>- 05 November<br>- 06 November<br>- 07 November</p>
             </div>
         </div>
 
         <div class="content">
-            <h2>Training Programme</h2>
+            <h2>Training Program</h2>
 
             <p class="intro">
                 Six hours of training per day, focusing on:
