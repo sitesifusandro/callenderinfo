@@ -1,357 +1,1056 @@
+
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lucide@latest"></script>
+<title>Snake Crane Dynamics - ISB 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kings&display=swap" rel="stylesheet">
 
 <style>
-
-:root{
-  --accent:#ff3b3b;
-  --accent-soft:#ff5c5c;
-  --line:#1f1f1f;
-  --text-soft:#a0a0a0;
+* {
+    box-sizing: border-box;
 }
 
-/* GEEN body styling */
-
-.container{
-  width:100%;
-  max-width:720px;
-  margin:0 auto;
-  padding:60px 30px;
-  box-sizing:border-box;
-  font-family:'Inter',sans-serif;
-  color:white;
-
-  border:1px solid rgba(255,60,60,0.6);
-  border-radius:14px;
-
-box-shadow: 0 0 0 1px rgba(255, 0, 0, 0.29), 0 0 25px rgba(255, 0, 0, 0.73), 0 20px 60px rgba(88, 1, 1, 0.6);
-  background: linear-gradient(180deg, rgba(255, 0, 0, 0.09), rgba(47, 45, 45, 0.4));
-}
-/* ===== HEADER ===== */
-
-h1{
-  text-align:center;
-  font-size:44px;
-  font-weight:600;
-  margin:0;
-  letter-spacing:1px;
+body {
+    margin: 0;
+    padding: 20px;
+    background: transparent;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-.subtitle{
-  text-align:center;
-  margin-top:8px;
-  font-size:35px;
-  color:var(--text-soft);
+.event-container {
+    position: relative;
+    width: 100%;
+    max-width: 830px;
+    margin: 0 auto;
+    padding: 40px;
+    background: #080808;
+    border: 1px solid #a7191980;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(180, 0, 0, 0.52);
 }
 
-.location{
-  text-align:center;
-  margin-top:4px;
-  font-size:25px;
-  color:var(--accent-soft);
-  margin-bottom:50px;
+/* LANGUAGE BUTTON */
+
+.language-switch {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    display: flex;
+    gap: 4px;
+    z-index: 10;
 }
 
-/* ===== BUTTON ===== */
+.lang-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
 
-.button-wrapper{
-  text-align:center;
-  margin-bottom:40px;
+    padding: 5px 7px;
+
+    color: #fff;
+    background: #191919;
+    border: 1px solid #a71919;
+    border-radius: 5px;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.25s ease;
 }
 
-button{
-  background: linear-gradient(135deg, #ff3b3b, #b30000);
-  border:1px solid rgba(255,80,80,0.7);
-  padding:14px 36px;
-  border-radius:50px;
-  font-weight:600;
-  font-size:14px;
-  letter-spacing:1px;
-  color:white;
-  cursor:pointer;
-  transition:all 0.3s ease;
-
-  box-shadow:
-    0 0 15px rgba(255,0,0,0.4),
-    inset 0 0 8px rgba(255,255,255,0.15);
+.lang-btn:hover {
+    background: #541010;
 }
 
-button:hover{
-  transform:translateY(-3px);
-  box-shadow:
-    0 0 25px rgba(255,0,0,0.6),
-    0 10px 30px rgba(255,0,0,0.3);
+.lang-btn.active {
+    background: #a71919;
+    border-color: #ff3333;
+    box-shadow: 0 0 7px rgba(220,0,0,0.35);
 }
 
-button:active{
-  transform:translateY(-1px);
+/* MOBILE */
+
+@media screen and (max-width: 600px) {
+
+    .language-switch {
+        top: 10px;
+        right: 10px;
+        gap: 3px;
+    }
+
+    .lang-btn {
+        padding: 5px 6px;
+        font-size: 10px;
+        gap: 3px;
+    }
+}
+/* HEADER */
+
+.header {
+    padding-right: 100px;
+    margin-bottom: 30px;
 }
 
-/* ===== HIDDEN ===== */
-
-.hidden-content{
-  max-height:0;
-  overflow:hidden;
-  opacity:0;
-  transform:translateY(-15px);
-  transition:all 0.6s ease;
+.header h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(24px, 4vw, 36px);
+    line-height: 1.2;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
-.container.open .hidden-content{
-  opacity:1;
-  transform:translateY(0);
+.header h1 span {
+    color: #c62828;
 }
 
-/* ===== DAY ===== */
+.red-line {
+  height: 2px;
+  background: linear-gradient(90deg, red, transparent 85%);
+  opacity: .9;
+  margin: 15px auto;
+  width: 100%;
+}
 
-.day{
-  padding:29px 6px;
-  border-top:1px solid var(--line);
-margin: 33px 85px;
-background-color: #ff000005;
-  border-radius: 8px;
+/* DATE SECTION */
+
+.dates {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.date-card {
+    padding: 20px;
+    background: #141414;
+    border-left: 4px solid #c62828;
+    border-radius: 10px;
+}
+
+.date-card h2 {
+    margin: 0 0 12px;
+    color: #d32f2f;
+    font-size: 22px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+text-align: right;
+  font-family: kings, serif;
+  text-shadow: 0.2px 0.2px white;
+}
+
+.date-card p {
+    margin: 0;
+    color: #fff;
+    font-size: 17px;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+/* CONTENT */
+
+.content h2 {
+    margin: 0 0 18px;
+    color: #c62828;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.intro {
+    margin-bottom: 20px;
+    color: #ddd;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.training-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.training-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 14px 16px;
+    background: #141414;
+    border-radius: 5px;
+    color: #eee;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.training-item .bullet {
+    color: #d32f2f;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+/* GOAL */
+
+.goal {
+    padding: 20px;
+    margin-bottom: 25px;
+    background: #171010;
+    border-left: 4px solid #c62828;
+    border-radius: 5px;
+}
+
+.goal h3 {
+    margin: 0 0 10px;
+    color: #e53935;
+    font-size: 17px;
+    text-transform: uppercase;
+}
+
+.goal p {
+    margin: 0;
+    color: #eee;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* NOTICE */
+
+.notice {
+    margin-bottom: 30px;
+    padding: 16px;
+    text-align: center;
+    background: #260d0d;
+    border: 1px solid #a71919;
+    border-radius: 5px;
+    color: #fff;
+    font-weight: bold;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+}
+
+/* FOOTER */
+
+.footer {
+    padding-top: 22px;
+    border-top: 1px solid #333;
+    text-align: center;
+}
+
+.footer .closing {
+    margin-bottom: 15px;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+.footer .contact {
+    color: #ccc;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.footer .contact strong {
+    color: #e53935;
+}
+
+.footer .contact a {
+    color: #e53935;
+    text-decoration: none;
+}
+
+.footer .contact a:hover {
+    text-decoration: underline;
+}
+
+
+.scd-tag {
+  display: inline-block;
+  color: #fffdfd;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 2.4rem;
+  margin-bottom: 28px;
+  font-weight: 700;
+  position: relative;
+  font-style: italic;
+  font-family: 'Cinzel Decorative', serif;
+  line-height: 0.85;
+  text-align: center;
+}
+.scd-tag span {
+  font-size: 3.4rem;
+  text-shadow: 1px 1px #ff0202;
+}
+h3 {
+  color: red;
+  font-size: 30px;
+  margin-top: -3px;
+  font-family: 'Kings', serif;
+  position: relative;
+  left: 50px;
+}
+.subtekst {
+  color: white;
+  font-size: 13px;
+  margin-top: -63px;
+  letter-spacing: 1.1px;
+  left: 38px;
+  position: relative;
+}
+
+
+
+/* RESPONSIVE */
+
+
+/* =========================================
+   RESPONSIVE DESIGN - MOBILE & TABLET
+   Desktop layout blijft volledig behouden
+========================================= */
+
+/* TABLET */
+@media screen and (max-width: 768px) {
+
+    .event-container {
+        width: 100%;
+        padding: 28px 22px;
+    }
+
+    .header {
+        padding-right: 0;
+margin-top: 20px;
+    }
+
+    .scd-tag {
+        font-size: clamp(20px, 4vw, 30px);
+        letter-spacing: 2px;
+        max-width: 90%;
+    }
+
+    .scd-tag span {
+        font-size: clamp(30px, 6vw, 43px);
+    }
+
+    .dates {
+        gap: 12px;
+    }
+
+    .date-card {
+        padding: 15px;
+    }
+
+    .date-card h2 {
+        font-size: 19px;
+    }
+
+    .date-card p {
+        font-size: 15px;
+    }
+
+    .subtekst {
+        font-size: 12px;
+    }
+}
+
+
+/* WARNING FLASH ANIMATION */
+
+.notice {
+    animation: warningFlash 3.5s ease-in-out infinite;
+}
+
+@keyframes warningFlash {
+    0%, 100% {
+        box-shadow:
+            0 0 8px rgba(220, 0, 0, 0.3),
+            inset 0 0 12px rgba(180, 0, 0, 0.12);
+        border-color: #a71919;
+        background-color: #250707;
+    }
+
+    50% {
+        box-shadow:
+            0 0 25px rgba(255, 0, 0, 0.8),
+            0 0 40px rgba(220, 0, 0, 0.3),
+            inset 0 0 25px rgba(255, 0, 0, 0.25);
+        border-color: #ff3333;
+        background-color: #490909;
+    }
+}
+
 
 }
 
-.day:first-child{
-  border-top:none;
+/* SMARTPHONE */
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 6px;
+        overflow-x: hidden;
+    }
+
+    .event-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 18px 14px;
+        border-radius: 12px;
+    }
+
+    /* LANGUAGE BUTTON */
+
+    .language-button {
+        top: 12px;
+        right: 12px;
+        padding: 6px 9px;
+        font-size: 12px;
+    }
+
+    .language-button .flag {
+        font-size: 17px;
+    }
+
+    /* HEADER */
+
+    .header {
+        padding: 42px 0 0;
+        margin-bottom: 22px;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* SNAKE CRANE DYNAMICS */
+
+    .scd-tag {
+        display: block;
+        width: 100%;
+        font-size: clamp(17px, 5vw, 25px);
+        letter-spacing: 1px;
+        line-height: 1.2;
+        margin: 0 auto 12px;
+        text-align: center;
+        white-space: normal;
+    }
+
+    .scd-tag span {
+        font-size: clamp(27px, 8vw, 39px);
+    }
+
+    /* ISB LETTERS */
+
+    .header h3:first-of-type {
+        position: relative;
+        left: 0 !important;
+        bottom: auto !important;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        margin: 0 !important;
+        padding: 0;
+        line-height: 1;
+    }
+
+    .header h3:first-of-type span {
+        position: static !important;
+        left: auto !important;
+        font-size: clamp(48px, 15vw, 68px) !important;
+    }
+
+    /* INTERNATIONAL SEMINAR BRUSSELS */
+
+    .subtekst {
+        position: relative;
+        left: auto;
+        width: 100%;
+        margin: -10px auto 0;
+        padding: 0;
+        font-size: clamp(10px, 3vw, 13px);
+        letter-spacing: 0.5px;
+        line-height: 1.5;
+        text-align: center;
+    }
+
+    /* 2027 */
+
+    .header h3:nth-of-type(2) {
+        position: relative;
+        left: 0 !important;
+        bottom: auto !important;
+        width: 100%;
+        margin: 8px 0 0 !important;
+        padding: 0;
+        text-align: center;
+        line-height: 1;
+    }
+
+    .header h3:nth-of-type(2) span {
+        position: static !important;
+        left: auto !important;
+        font-size: clamp(43px, 13vw, 60px) !important;
+    }
+
+    /* RED LINE */
+
+    .red-line {
+        width: 100%;
+        margin: 18px auto;
+    }
+
+    /* DATES */
+
+    .dates {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    .date-card {
+        padding: 15px 16px;
+    }
+
+    .date-card h2 {
+        font-size: 20px;
+        text-align: right;
+    }
+
+    .date-card p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    /* TRAINING CONTENT */
+
+    .content h2 {
+        font-size: 18px;
+        line-height: 1.4;
+    }
+
+    .intro {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .training-list {
+        gap: 9px;
+    }
+
+    .training-item {
+        padding: 11px 12px;
+        font-size: 14px;
+        line-height: 1.5;
+        gap: 10px;
+    }
+
+    .training-item .bullet {
+        flex-shrink: 0;
+    }
+
+    /* GOAL */
+
+    .goal {
+        padding: 16px;
+    }
+
+    .goal h3 {
+        position: relative;
+        left: 0 !important;
+        font-size: 23px;
+        margin-top: 0;
+    }
+
+    .goal p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* NOTICE */
+
+    .notice {
+        padding: 13px 10px;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* FOOTER */
+
+    .footer {
+        padding-top: 18px;
+    }
+
+    .footer .closing {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .footer .contact {
+        font-size: 14px;
+    }
 }
 
-.day h3{
-  font-size:21px;
-  font-weight:600;
-  margin:0 0 25px 0;
-  color:var(--accent-soft);
-text-align: center;
+
+/* EXTRA SMALL PHONES */
+
+@media screen and (max-width: 360px) {
+
+    .event-container {
+        padding: 16px 11px;
+    }
+
+    .scd-tag {
+        font-size: 16px;
+        letter-spacing: 0;
+    }
+
+    .scd-tag span {
+        font-size: 27px;
+    }
+
+    .header h3:first-of-type span {
+        font-size: 46px !important;
+    }
+
+    .header h3:nth-of-type(2) span {
+        font-size: 42px !important;
+    }
+
+    .date-card h2 {
+        font-size: 18px;
+    }
+
+    .training-item {
+        font-size: 13px;
+    }
 }
+.notice-sub{font-size: 18px;color: yellow;}
+notice-footer{font-size: 12px;}
 
-.topic{
-  font-size:21px;
-  color:var(--text-soft);
-  margin-bottom:40px;
-text-align: center;
+@media screen and (max-width: 600px) {
+
+    .date-card h2 {
+        white-space: nowrap;
+        font-size: clamp(15px, 4.5vw, 20px);
+        text-align: right;
+        letter-spacing: 0.5px;
+    }
+
 }
-
-.schedule{
-  list-style:none;
-  padding:0;
-  margin:0;
-}
-
-.schedule li{
-  display:flex;
-  gap:20px;
-  font-size:14px;
-  margin-bottom:6px;
-}
-
-.time{
-  min-width:120px;
-  color:var(--accent);
-  font-weight:500;
-}
-
-/* ===== EVENT INFO ===== */
-
-/* ===== EVENT INFO ===== */
-
-.event-info{
-  margin-top:60px;
-  padding-top:40px;
-  border-top:1px solid var(--line);
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:40px;
-}
-
-.event-text{
-  flex:1;
-margin-top: 50px;
-box-shadow: 0 0 0 1px rgba(255, 0, 0, 0.29), 0 0 24px rgba(255, 0, 0, 0.73), 0 20px 33px rgba(88, 1, 1, 0.6);
-  margin-left: 24px;
-  padding-left: 5px;
-  border-radius: 8px;
-}
-
-.event-map{
-  width:280px; 
-  height:auto;
-  object-fit:contain;
-  flex-shrink:0;
-opacity: 0.5;
-}
-.event-row{
-  display:flex;
-  gap:12px;
-  margin-bottom:50px;
-  font-size:14px;
-}
-
-.event-row svg{
-  width:22px;
-  height:22px;
-  color:var(--accent);
-  margin-top:20px;
-  flex-shrink:0;
-}
-
-.event-info a{
-  color:var(--accent-soft);
-  text-decoration:none;
-  transition:0.3s ease;
-}
-
-.event-info a:hover{
-  color:white;
-}
-
-/* ===== MOBILE ===== */
-
-
-@media (max-width:768px){
-
-  .event-info{
-    flex-direction:column;
-    align-items:center;
-   }
-
-  .event-map{
-    width:75%;
-    margin:40px auto 0 auto;
-   }
-  .day{
-    margin:29px 20px;
-   }
-  .container{
-    width:97%;
-   }
-
-.event-text {
-    margin-left: 0;
-    padding: 0 10px;
-   }
-h1 {
-    font-size: 40px;
-   }
-}
-
 </style>
 </head>
 
-<body style="background: black;">
+<body>
 
-<div class="container" id="box">
+<div class="event-container">
 
-  <h1><span style="color:var(--accent);">3-Day</span> Seminar</h1>
-  <div class="subtitle">May 2026</div>
-  <div class="location">Brussels</div>
+<div class="language-switch">
 
-  <div class="button-wrapper">
-    <button onclick="toggleContent()">VIEW SCHEDULE</button>
-  </div>
+    <button class="lang-btn active"
+            onclick="setLanguage('en')">
+        🇬🇧 EN
+    </button>
 
-  <div class="hidden-content">
+    <button class="lang-btn"
+            onclick="setLanguage('fr')">
+        🇫🇷 FR
+    </button>
 
-    <div class="day">
-      <h3>1 May 2026 – Friday</h3>
-      <div class="topic">Internal Pillars</div>
-      <ul class="schedule">
-        <li><span class="time">10:00 - 13:00</span> Sticking, Fundamentals</li>
-        <li><span class="time">13:00 - 14:00</span> Lunch</li>
-        <li><span class="time">14:00 - 17:00</span> How to Approach ChiSao </li>
-      </ul>
-    </div>
-
-    <div class="day">
-      <h3>2 May 2026 – Saturday</h3>
-      <div class="topic">MagicHands</div>
-      <ul class="schedule">
-        <li><span class="time">10:00 - 13:00</span> Fundamentals</li>
-        <li><span class="time">13:00 - 14:00</span> Lunch</li>
-        <li><span class="time">14:00 - 17:00</span> Translating it to ChiSao & Fight</li>
-      </ul>
-    </div>
-
-    <div class="day">
-      <h3>3 May 2026 – Sunday</h3>
-      <div class="topic">BiuTze</div>
-      <ul class="schedule">
-        <li><span class="time">10:00 - 13:00</span> Angling & Distance</li>
-        <li><span class="time">13:00 - 14:00</span> Lunch</li>
-        <li><span class="time">14:00 - 17:00</span> Power Lines and how to Use Them</li>
-      </ul>
-    </div>
-
-<div class="event-info">
-
-  <div class="event-text">
-
-    <div class="event-row">
-      <i data-lucide="map-pin"></i>
-      <div>
-        <strong style="font-size: 20px;line-height: 3;">Address</strong><br>
-        <span style="font-size: 15px;color: gray;margin-bottom: 8px;display: block;margin-top: -8px;">WT-School Stockel</span><br>
-        Avenue Orban 227<br>
-        1150 Woluwe-Saint-Pierre
-      </div>
-    </div>
-
-    <div class="event-row">
-      <i data-lucide="hotel"></i>
-      <div>
-        <strong style="font-size: 20px;line-height: 3;">Hotel</strong><br>
-        Nearby accommodation available
-      </div>
-    </div>
-
-    <div class="event-row">
-      <i data-lucide="message-circle"></i>
-      <div>
-        <strong style="font-size: 20px;line-height: 3;">Contact</strong><br>
-        <a href="mailto:sifusandrof@gmail.com">Sifu Sandro</a><br> For more information
-      </div>
-    </div>
-
-  </div>
-
-  <img src="metromap.jpg" alt="Metro Map" class="event-map">
+    <button class="lang-btn"
+            onclick="setLanguage('de')">
+        🇩🇪 DE
+    </button>
 
 </div>
 
-  </div>
+    <!-- HEADER -->
+    <div class="header">
+<div class="scd-tag">
+    <span>S</span>nake <span>C</span>rane <span>D</span>ynamics
+</div>
+
+<h3>
+<span style="color: white;font-size: 90px;position: relative;">I</span>
+<span style="color: red;text-shadow: 0.5px 0.5px 0 white;position: relative;left: 16px;font-size: 90px;">S</span>
+<span style="color: yellow;text-shadow: 0.5px 0.5px 0 white;position: relative;font-size: 90px;left: 25px;">B</span>
+  </h3>
+<div class="subtekst" > International 
+<span style="color: red;text-shadow: 0.4px 0.4px 0 white;">Seminar</span> 
+<span style="color: yellow;text-shadow: 0.2px 0.2px 0 white;">Brussels</span>
+    </div>
+<h3 style="left: 213px;bottom: 100px;margin-bottom: -93px;">
+<span style="color: red;text-shadow: 0.5px 0.5px 0 white;position: relative;left: 160px;font-size: 90px;">2027</span>
+  </h3>
+
+        <div class="red-line"></div>
+    </div>
+
+    <!-- ENGLISH CONTENT -->
+    <div id="english-content">
+
+        <div class="dates">
+            <div class="date-card">
+                <h2>May 2027</h2>
+                <p>30 April<br>01 May<br>02 May</p>
+            </div>
+
+            <div class="date-card">
+                <h2>November 2027</h2>
+                <p>05 November<br>06 November<br>07 November</p>
+            </div>
+        </div>
+
+        <div class="content">
+            <h2>Training Programme</h2>
+
+            <p class="intro">
+                Six hours of training per day, focusing on:
+            </p>
+
+            <div class="training-list">
+                <div class="training-item">
+                    <span class="bullet">✦</span>
+                    <span>Introduction to Fighting Forms</span>
+                </div>
+
+                <div class="training-item">
+                    <span class="bullet">✦</span>
+                    <span>Longpole and double knives fighting
+                    concepts applied to unarmed combat</span>
+                </div>
+
+                <div class="training-item">
+                    <span class="bullet">✦</span>
+                    <span>Internal skills (MagicHands, ...)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="goal">
+            <h3>Our Goal</h3>
+            <p>
+                The goal is to upgrade your Sticking level
+                and expand your fighting knowledge.
+                Every style and lineage can train and use
+                these concepts in their own practice.
+            </p>
+        </div>
+
+<div class="notice">
+
+    <div class="notice-title">
+        <span class="warning-icon">⚠</span>
+        IMPORTANT NOTICE
+        <span class="warning-icon">⚠</span>
+    </div>
+
+    <span class="notice-main">
+        LIMITED PLACES!
+    </span>
+
+    <span class="notice-sub">
+        PRE-REGISTRATION REQUIRED!
+    </span>
+
+    <span class="notice-footer">
+        Quality teaching. Limited availability.
+    </span>
 
 </div>
+
+        <div class="footer">
+            <p class="closing">
+                🔥 Ready to take your training to the next level?
+                <br>Then this is your moment.
+                <br><br>
+                I'm looking forward to meeting you in Brussels
+                and sharing the journey with you!
+            </p>
+
+            <p class="contact">
+                For all information, contact:<br>
+                <strong>Dai-Sifu Sandro</strong>
+            </p>
+        </div>
+
+    </div>
+
+    <!-- FRENCH CONTENT -->
+    <div id="french-content" style="display:none;">
+
+        <div class="dates">
+            <div class="date-card">
+                <h2>Mai 2027</h2>
+                <p>30 Avril<br>01 Mai<br>02 Mai</p>
+            </div>
+
+            <div class="date-card">
+                <h2>Novembre 2027</h2>
+                <p>05 Novembre<br>06 Novembre<br>07 Novembre</p>
+            </div>
+        </div>
+
+        <div class="content">
+            <h2>Programme d'entraînement</h2>
+
+            <p class="intro">
+                6 heures d'entraînement par jour autour de :
+            </p>
+
+            <div class="training-list">
+                <div class="training-item">
+                    <span class="bullet">✦</span>
+                    <span>Introduction aux formes de combat
+                    (Fighting Forms)</span>
+                </div>
+
+                <div class="training-item">
+                    <span class="bullet">✦</span>
+                    <span>Concepts de combat au bâton long et
+                    aux doubles couteaux appliqués au combat
+                    à mains nues</span>
+                </div>
+
+                <div class="training-item">
+                    <span class="bullet">✦</span>
+                    <span>Compétences internes (MagicHands, ...)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="goal">
+            <h3>Notre objectif</h3>
+            <p>
+                Faire évoluer votre niveau de Sticking et
+                approfondir vos connaissances en combat.
+                Tous les styles et toutes les lignées peuvent
+                participer et intégrer ces concepts dans
+                leur propre pratique.
+            </p>
+        </div>
+<div class="notice">
+
+    <div class="notice-title">
+        <span class="warning-icon">⚠</span>
+        AVIS IMPORTANT
+        <span class="warning-icon">⚠</span>
+    </div>
+
+    <span class="notice-main">
+        PLACES LIMITÉES !
+    </span>
+
+    <span class="notice-sub">
+        PRÉINSCRIPTION OBLIGATOIRE !
+    </span>
+
+    <span class="notice-footer">
+        Un enseignement de qualité. Nombre de participants limité.
+    </span>
+
+</div>
+
+        <div class="footer">
+            <p class="closing">
+                🔥 Prêt à faire évoluer votre pratique
+                vers un niveau supérieur ?
+                <br>Alors, c'est le moment !
+                <br><br>
+                Au plaisir de vous rencontrer à Bruxelles
+                et de partager cette expérience avec vous !
+            </p>
+
+            <p class="contact">
+                Pour toute information, contactez :<br>
+                <strong>Dai-Sifu Sandro</strong>
+            </p>
+        </div>
+
+    </div>
+
+
+<!-- GERMAN CONTENT -->
+<div id="german-content" style="display:none;">
+
+    <div class="dates">
+
+        <div class="date-card">
+            <h2>Mai 2027</h2>
+            <p>
+                30. April<br>
+                01. Mai<br>
+                02. Mai
+            </p>
+        </div>
+
+        <div class="date-card">
+            <h2>November 2027</h2>
+            <p>
+                05. November<br>
+                06. November<br>
+                07. November
+            </p>
+        </div>
+
+    </div>
+
+    <div class="content">
+
+        <h2>Trainingsprogramm</h2>
+
+        <p class="intro">
+            Sechs Stunden Training pro Tag mit folgenden Schwerpunkten:
+        </p>
+
+        <div class="training-list">
+
+            <div class="training-item">
+                <span class="bullet">✦</span>
+                <span>
+                    Einführung in die Fighting Forms
+                    (Kampfformen)
+                </span>
+            </div>
+
+            <div class="training-item">
+                <span class="bullet">✦</span>
+                <span>
+                    Kampfkonzepte mit dem Langstock und
+                    den Doppelmessern, angewendet auf
+                    den waffenlosen Kampf
+                </span>
+            </div>
+
+            <div class="training-item">
+                <span class="bullet">✦</span>
+                <span>
+                    Innere Fähigkeiten (MagicHands, ...)
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="goal">
+
+        <h3>Unser Ziel</h3>
+
+        <p>
+            Ziel ist es, dein Sticking-Niveau weiterzuentwickeln
+            und deine Kenntnisse im Kampf zu vertiefen.
+
+            Alle Stile und Linien können teilnehmen und diese
+            Konzepte in ihr eigenes Training integrieren.
+        </p>
+
+    </div>
+
+    <div class="notice">
+
+        <div class="notice-title">
+            <span class="warning-icon">⚠</span>
+            WICHTIGER HINWEIS
+            <span class="warning-icon">⚠</span>
+        </div>
+
+        <span class="notice-main">
+            BEGRENZTE PLÄTZE!
+        </span>
+
+        <span class="notice-sub">
+            VORANMELDUNG ERFORDERLICH!
+        </span>
+
+        <span class="notice-footer">
+            Qualität im Training. Begrenzte Teilnehmerzahl.
+        </span>
+
+    </div>
+
+    <div class="footer">
+
+        <p class="closing">
+            🔥 Bereit, dein Training auf das nächste Level
+            zu bringen?
+
+            <br>Dann ist jetzt deine Gelegenheit!
+
+            <br><br>
+
+            Ich freue mich darauf, dich in Brüssel
+            kennenzulernen und diesen Weg gemeinsam
+            mit dir zu gehen!
+        </p>
+
+        <p class="contact">
+            Für weitere Informationen kontaktiere bitte:<br>
+            <strong>Dai-Sifu Sandro</strong>
+        </p>
+
+    </div>
+
+</div>
+
+
+</div>
+
 
 <script>
+function setLanguage(lang) {
 
-lucide.createIcons();
+    const english = document.getElementById('english-content');
+    const french = document.getElementById('french-content');
+    const german = document.getElementById('german-content');
 
-function toggleContent(){
-  const box=document.getElementById("box");
-  const content=box.querySelector(".hidden-content");
+    // Hide all languages
+    english.style.display = 'none';
+    french.style.display = 'none';
+    german.style.display = 'none';
 
-  if(box.classList.contains("open")){
-    content.style.maxHeight="0px";
-    box.classList.remove("open");
-  }
-else{
-    content.style.maxHeight=content.scrollHeight+"px";
-    box.classList.add("open");
-  }
+    // Show selected language
+    if (lang === 'en') {
+        english.style.display = 'block';
+    }
+
+    else if (lang === 'fr') {
+        french.style.display = 'block';
+    }
+
+    else if (lang === 'de') {
+        german.style.display = 'block';
+    }
+
+    // Update document language
+    document.documentElement.lang = lang;
+
+    // Update active button
+    document.querySelectorAll('.lang-btn').forEach(button => {
+        button.classList.remove('active');
+    });
+
+    const activeButton = document.querySelector(
+        `.lang-btn[onclick="setLanguage('${lang}')"]`
+    );
+
+    if (activeButton) {
+        activeButton.classList.add('active');
+    }
 }
 
-document.querySelector(".hidden-content").addEventListener("click",function(e){
-  if(e.target.closest("a")) return;
-  toggleContent();
+// Default language: English
+document.addEventListener('DOMContentLoaded', function() {
+    setLanguage('en');
 });
-
 </script>
 
 </body>
