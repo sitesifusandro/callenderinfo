@@ -110,6 +110,206 @@ body {
     color: #c62828;
 }
 
+
+
+/* =====================================
+   ISB LOGO - DESKTOP
+===================================== */
+
+.isb-lockup {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+/* ISB LETTERS */
+
+.isb-letters {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    font-family: 'Kings', serif;
+    font-size: 90px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.isb-letters span {
+    display: inline-block;
+    position: relative;
+}
+
+.isb-i {
+    color: white;
+}
+
+.isb-s {
+    color: red;
+    text-shadow: 0.5px 0.5px white;
+    transform: translateX(16px);
+}
+
+.isb-b {
+    color: yellow;
+    text-shadow: 0.5px 0.5px white;
+    transform: translateX(25px);
+}
+
+/* SUBTEXT */
+
+.isb-lockup .subtekst {
+    display: block;
+    position: relative;
+    width: 100%;
+    margin: -38px 0 0;
+    padding: 0;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 26px;
+    font-weight: normal;
+    line-height: 1.4;
+    letter-spacing: 1.1px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.isb-lockup .seminar {
+    color: red;
+    text-shadow: 0.4px 0.4px white;
+}
+
+.isb-lockup .brussels {
+    color: yellow;
+    text-shadow: 0.2px 0.2px white;
+}
+
+/* YEAR */
+
+.isb-year {
+    color: red;
+    font-family: 'Kings', serif;
+    font-size: 90px;
+    line-height: 1;
+    text-shadow: 0.5px 0.5px white;
+    margin-top: 0;
+}
+
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media screen and (max-width: 768px) {
+
+    .isb-letters {
+        font-size: 72px;
+    }
+
+    .isb-year {
+        font-size: 72px;
+    }
+
+    .isb-lockup .subtekst {
+        font-size: 19px;
+        margin-top: -28px;
+    }
+
+}
+
+
+/* =====================================
+   MOBILE - FIREFOX / SAFARI / CHROME
+===================================== */
+
+@media screen and (max-width: 600px) {
+
+    .isb-lockup {
+        width: 100%;
+        max-width: 100%;
+        overflow: visible;
+        margin: 0 auto;
+    }
+
+    /* ISB */
+
+    .isb-letters {
+        width: 100%;
+        justify-content: center;
+        font-size: clamp(48px, 15vw, 68px);
+        line-height: 1.1;
+    }
+
+    .isb-s {
+        transform: translateX(9px);
+    }
+
+    .isb-b {
+        transform: translateX(16px);
+    }
+
+    /* SUBTEXT */
+
+    .isb-lockup .subtekst {
+        position: relative;
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        margin: -12px 0 0;
+        padding: 0;
+        font-size: clamp(10px, 3.2vw, 13px);
+        line-height: 1.5;
+        letter-spacing: 0.5px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    /* 2027 */
+
+    .isb-year {
+        font-size: clamp(43px, 13vw, 60px);
+        margin-top: 4px;
+        line-height: 1.1;
+    }
+
+}
+
+
+/* =====================================
+   EXTRA SMALL PHONES
+===================================== */
+
+@media screen and (max-width: 360px) {
+
+    .isb-letters {
+        font-size: 46px;
+    }
+
+    .isb-s {
+        transform: translateX(7px);
+    }
+
+    .isb-b {
+        transform: translateX(12px);
+    }
+
+    .isb-lockup .subtekst {
+        font-size: 10px;
+        letter-spacing: 0.3px;
+        margin-top: -9px;
+    }
+
+    .isb-year {
+        font-size: 42px;
+    }
+
+}
+
+
 .red-line {
   height: 2px;
   background: linear-gradient(90deg, red, transparent 85%);
@@ -292,21 +492,7 @@ text-align: right;
   font-size: 3.4rem;
   text-shadow: 1px 1px #ff0202;
 }
-h3 {
-  color: red;
-  font-size: 30px;
-  margin-top: -3px;
-  font-family: 'Kings', serif;
-  position: relative;
-text-align: center;
-}
-.subtekst {
-  color: white;
-  font-size: clamp(0.2em, 4vw, 30px);
-  margin-top: -38px;
-  letter-spacing: 1.1px;
-  position: relative;
-}
+
 
 
 
@@ -444,60 +630,7 @@ margin-top: 20px;
         font-size: clamp(27px, 8vw, 39px);
     }
 
-    /* ISB LETTERS */
 
-    .header h3:first-of-type {
-        position: relative;
-        left: 0 !important;
-        bottom: auto !important;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 8px;
-        width: 100%;
-        margin: 0 !important;
-        padding: 0;
-        line-height: 1;
-    }
-
-    .header h3:first-of-type span {
-        position: static !important;
-        left: auto !important;
-        font-size: clamp(48px, 15vw, 68px) !important;
-    }
-
-    /* INTERNATIONAL SEMINAR BRUSSELS */
-
-    .subtekst {
-        position: relative;
-        left: auto;
-        width: 100%;
-        margin: -10px auto 0;
-        padding: 0;
-        font-size: clamp(10px, 3vw, 13px);
-        letter-spacing: 0.5px;
-        line-height: 1.5;
-        text-align: center;
-    }
-
-    /* 2027 */
-
-    .header h3:nth-of-type(2) {
-        position: relative;
-        left: 0 !important;
-        bottom: auto !important;
-        width: 100%;
-        margin: 8px 0 0 !important;
-        padding: 0;
-        text-align: center;
-        line-height: 1;
-    }
-
-    .header h3:nth-of-type(2) span {
-        position: static !important;
-        left: auto !important;
-        font-size: clamp(43px, 13vw, 60px) !important;
-    }
 
     /* RED LINE */
 
@@ -615,13 +748,6 @@ margin-top: 20px;
         font-size: 27px;
     }
 
-    .header h3:first-of-type span {
-        font-size: 46px !important;
-    }
-
-    .header h3:nth-of-type(2) span {
-        font-size: 42px !important;
-    }
 
     .date-card h2 {
         font-size: 18px;
@@ -677,15 +803,29 @@ notice-footer{font-size: 12px;}
     <span>S</span>nake <span>C</span>rane <span>D</span>ynamics
 </div>
 
-<h3>
-<span style="color: white;font-size: 90px;position: relative;">I</span>
-<span style="color: red;text-shadow: 0.5px 0.5px 0 white;position: relative;left: 16px;font-size: 90px;">S</span>
-<span style="color: yellow;text-shadow: 0.5px 0.5px 0 white;position: relative;font-size: 90px;left: 25px;">B</span>
-<div class="subtekst" > International 
-<span style="color: red;text-shadow: 0.4px 0.4px 0 white;">Seminar</span> 
-<span style="color: yellow;text-shadow: 0.2px 0.2px 0 white;">Brussels</span>
+
+<!-- ISB LOGO -->
+
+<div class="isb-lockup">
+
+    <div class="isb-letters">
+        <span class="isb-i">I</span>
+        <span class="isb-s">S</span>
+        <span class="isb-b">B</span>
     </div>
-  </h3>
+
+    <div class="subtekst">
+        International
+        <span class="seminar">Seminar</span>
+        <span class="brussels">Brussels</span>
+    </div>
+
+    <div class="isb-year">
+        2027
+    </div>
+
+</div>
+
 
 
 
