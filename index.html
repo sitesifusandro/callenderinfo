@@ -809,6 +809,25 @@ notice-footer{font-size: 12px;}
     }
 
 }
+.count-down-window{
+position: relative; bottom: 32px; right:19px;
+}
+    #countdown {
+      display: flex; font-size: 16px; position: relative;  
+}
+    
+.time-box {
+       padding: 5px; text-align: center; font-weight:500;font-style: italic;
+    }
+    .time-box .label {
+      font-size: 0.6em; color: #A0A0A0; filter: brightness(1.1); display: block; font-weight: 600;
+    }
+#days, #minutes, #seconds {
+  color: #fff; font-size: 2rem; font-style: italic;padding: 6px;
+}
+#hours  {
+ color: #fff;font-size: 2rem; font-style: italic;  padding: 6px;
+}
 
 </style>
 </head>
@@ -817,6 +836,33 @@ notice-footer{font-size: 12px;}
 
 <div class="event-container">
 
+
+<div class="count-down-window">
+
+       <div id="countdown">
+
+        <div class="time-box">
+         <div id="days">184</div>
+          <span class="label">Days</span>
+        </div>
+
+        <div class="time-box">
+         <div id="hours">0</div>
+          <span class="label">Hours</span>
+        </div>
+
+        <div class="time-box">
+         <div id="minutes">9</div>
+          <span class="label">Minutes</span>
+        </div>
+
+        <div class="time-box">
+         <div id="seconds" style="font-size: 1rem;position: relative;background-color: transparent;right: 16px;">27</div>
+          <span class="label" style="display: none;">Seconds</span>
+        </div>
+
+       </div>
+      </div>
 <div class="language-switch">
 
     <button class="lang-btn active"
@@ -1232,6 +1278,35 @@ document.addEventListener('DOMContentLoaded', function() {
     setLanguage('en');
 });
 </script>
+</script>
+
+ <script>
+    // Einddatum instellen (bijvoorbeeld 1 januari 2026 om 00:00)
+    const targetDate = new Date("2027-04-30T09:00:00+01:00").getTime();
+
+    const timer = setInterval(function () {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      // Waarden updaten in de HTML
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+
+      // Stoppen wanneer countdown klaar is
+      if (distance < 0) {
+        clearInterval(timer);
+        document.getElementById("countdown").innerHTML = "<div>You missed the start… maybe not the ending!</div>";
+      }
+    }, 1000);
+  </script>
+
 
 </body>
 </html>
